@@ -48,6 +48,15 @@ resource "aws_ecs_task_definition" "simple_app" {
 
       essential = true
 
+      # PID 제한 설정 (Fork Bomb 공격 방지) - ECS 표준 방식
+      ulimits = [
+        {
+          name      = "nproc"
+          hardLimit = 100
+          softLimit = 80
+        }
+      ]
+
       # # 루트 파일시스템 읽기 전용 설정 (보안 강화)
       # readOnlyRootFilesystem = true
 
